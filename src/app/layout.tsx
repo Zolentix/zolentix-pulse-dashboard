@@ -1,20 +1,20 @@
 import type { Metadata } from "next"
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google"
+import { Space_Grotesk, Syne, DM_Mono } from "next/font/google"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" })
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" })
+const syne = Syne({ subsets: ["latin"], variable: "--font-syne" })
+const dmMono = DM_Mono({ weight: ["300", "400", "500"], subsets: ["latin"], variable: "--font-dm-mono" })
 
 export const metadata: Metadata = {
-  title: "Pulse — SaaS Analytics Dashboard",
-  description: "Production-grade analytics dashboard by Zolentix. Real-time KPIs, multi-tenant, interactive charts.",
+  title: "Pulse — Analytics Dashboard | Zolentix",
+  description: "Real-time analytics dashboard by Zolentix. KPIs, conversion funnels, channel insights.",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased bg-bg text-ink`}>
+    <html lang="en">
+      <body className={`${spaceGrotesk.variable} ${syne.variable} ${dmMono.variable} font-body antialiased`}>
         {children}
       </body>
     </html>

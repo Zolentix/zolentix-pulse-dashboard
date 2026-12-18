@@ -2,29 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg: #0A0A0F;
-  --surface: #13131C;
-  --surface-2: #1A1A28;
-  --surface-3: #222233;
-  --border: #1E1E36;
-  --muted: #6B6B8D;
-  --ink: #EDEDF2;
-  --primary: #6D4AFF;
-  --primary-light: #8B5CF6;
-  --primary-bright: #A78BFA;
-  --accent: #22D3EE;
-  --success: #22C55E;
-  --warning: #F59E0B;
-  --danger: #EF4444;
+body {
+  background: #FAF9F7;
+  color: #111111;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: 'Inter', system-ui, sans-serif;
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
 }
 
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-track { background: #FAF9F7; }
+::-webkit-scrollbar-thumb { background: #D4CBC0; border-radius: 3px; }
+
+.pulse-gradient {
+  background: linear-gradient(135deg, #7C3AED, #F97316);
+}
+
+.pulse-gradient-text {
+  background: linear-gradient(135deg, #7C3AED, #F97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
